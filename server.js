@@ -492,6 +492,8 @@ h2.sezione{font-family:'Barlow Condensed',sans-serif;font-size:30px;margin:30px 
 .sezione-sub{color:#9db4c8;margin:0 0 6px}
 .altre{margin-top:26px;text-align:center}
 .altre a{display:inline-block;margin:4px 6px;padding:8px 14px;border:1px solid #1d3247;border-radius:999px;color:#eef4fa;text-decoration:none;font-weight:700;font-size:14px}
+.salta{margin:14px 0 4px;text-align:center}
+.salta a{display:inline-block;margin:4px 6px;padding:10px 18px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:15px}
 @media (max-width:560px){.hero h1{font-size:42px}.next h2{font-size:32px}.ora{font-size:18px}.partita{flex-wrap:wrap}}
 </style>
 </head>
@@ -506,6 +508,7 @@ h2.sezione{font-family:'Barlow Condensed',sans-serif;font-size:30px;margin:30px 
 
   <section class="card next" id="prossima"></section>
   <p class="sync" id="sync"><span class="dot"></span><span id="sync-testo">Caricamento…</span></p>
+  <div class="salta"><a href="#risultati-titolo">Risultati</a><a href="#classifica-titolo">Classifica</a></div>
 
   <div class="filtri" id="filtri"></div>
   <a class="ics" href="/api/${team.slug}/calendar.ics">Scarica il calendario (.ics)</a>
@@ -513,11 +516,11 @@ h2.sezione{font-family:'Barlow Condensed',sans-serif;font-size:30px;margin:30px 
 
   <div id="calendario"></div>
 
-  <h2 class="sezione">RISULTATI · GIÀ GIOCATE</h2>
+  <h2 class="sezione" id="risultati-titolo">RISULTATI · GIÀ GIOCATE</h2>
   <p class="sezione-sub">Le partite del ${team.name} già disputate in questa stagione.</p>
   <div id="risultati"></div>
 
-  <h2 class="sezione">CLASSIFICA · SERIE A</h2>
+  <h2 class="sezione" id="classifica-titolo">CLASSIFICA · SERIE A</h2>
   <p class="sezione-sub">La classifica del campionato, con il ${team.name} evidenziato.</p>
   <div class="card" style="padding:6px 12px"><div style="overflow-x:auto"><table id="classifica"></table></div></div>
 
