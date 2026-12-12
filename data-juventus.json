@@ -1,0 +1,1210 @@
+{
+ "updatedAt": "2026-12-12T21:07:20.942Z",
+ "updatedLabel": "12 dicembre 2026",
+ "fixtures": [
+  {
+   "id": "juventus-sa-15",
+   "competition": "Serie A",
+   "label": "Serie A · 15ª giornata",
+   "round": 15,
+   "date": "2026-12-14",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Monza",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-16",
+   "competition": "Serie A",
+   "label": "Serie A · 16ª giornata",
+   "round": 16,
+   "date": "2026-12-19",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Roma",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Stadio Olimpico",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-17",
+   "competition": "Serie A",
+   "label": "Serie A · 17ª giornata",
+   "round": 17,
+   "date": "2027-01-03",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Bologna",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Stadio Renato Dall'Ara",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-18",
+   "competition": "Serie A",
+   "label": "Serie A · 18ª giornata",
+   "round": 18,
+   "date": "2027-01-06",
+   "time": "12:30",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Torino",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-19",
+   "competition": "Serie A",
+   "label": "Serie A · 19ª giornata",
+   "round": 19,
+   "date": "2027-01-10",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Inter",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Stadio Giuseppe Meazza (San Siro)",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-20",
+   "competition": "Serie A",
+   "label": "Serie A · 20ª giornata",
+   "round": 20,
+   "date": "2027-01-17",
+   "time": "18:30",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Genoa",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "401915484",
+   "competition": "Europa League",
+   "label": "Europa League · 7ª giornata",
+   "round": null,
+   "date": "2027-01-21",
+   "time": "18:45",
+   "timeConfirmed": true,
+   "home": "Ferencvaros",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Groupama Arena",
+   "city": "Budapest",
+   "homeAway": "trasferta",
+   "tv": [
+    "Sky Sport"
+   ]
+  },
+  {
+   "id": "juventus-sa-21",
+   "competition": "Serie A",
+   "label": "Serie A · 21ª giornata",
+   "round": 21,
+   "date": "2027-01-24",
+   "time": "18:30",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Cagliari",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "401915462",
+   "competition": "Europa League",
+   "label": "Europa League · 8ª giornata",
+   "round": null,
+   "date": "2027-01-28",
+   "time": "21:00",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Real Sociedad",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "Torino",
+   "homeAway": "casa",
+   "tv": [
+    "Sky Sport"
+   ]
+  },
+  {
+   "id": "juventus-sa-22",
+   "competition": "Serie A",
+   "label": "Serie A · 22ª giornata",
+   "round": 22,
+   "date": "2027-01-31",
+   "time": "18:30",
+   "timeConfirmed": true,
+   "home": "Milan",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Stadio Giuseppe Meazza (San Siro)",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "401912259",
+   "competition": "Coppa Italia",
+   "label": "Coppa Italia · Quarti di finale",
+   "round": null,
+   "date": "2027-02-03",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Avversario da definire",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "Mediaset"
+   ]
+  },
+  {
+   "id": "juventus-sa-23",
+   "competition": "Serie A",
+   "label": "Serie A · 23ª giornata",
+   "round": 23,
+   "date": "2027-02-07",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Juventus",
+   "away": "Sassuolo",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-24",
+   "competition": "Serie A",
+   "label": "Serie A · 24ª giornata",
+   "round": 24,
+   "date": "2027-02-14",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Napoli",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Stadio Diego Armando Maradona",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-25",
+   "competition": "Serie A",
+   "label": "Serie A · 25ª giornata",
+   "round": 25,
+   "date": "2027-02-21",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Juventus",
+   "away": "Bologna",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-26",
+   "competition": "Serie A",
+   "label": "Serie A · 26ª giornata",
+   "round": 26,
+   "date": "2027-02-28",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Monza",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "U-Power Stadium",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-27",
+   "competition": "Serie A",
+   "label": "Serie A · 27ª giornata",
+   "round": 27,
+   "date": "2027-03-07",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Juventus",
+   "away": "Roma",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-28",
+   "competition": "Serie A",
+   "label": "Serie A · 28ª giornata",
+   "round": 28,
+   "date": "2027-03-14",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Lazio",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Stadio Olimpico",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-29",
+   "competition": "Serie A",
+   "label": "Serie A · 29ª giornata",
+   "round": 29,
+   "date": "2027-03-21",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Juventus",
+   "away": "Como",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-30",
+   "competition": "Serie A",
+   "label": "Serie A · 30ª giornata",
+   "round": 30,
+   "date": "2027-04-04",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Torino",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Stadio Olimpico Grande Torino",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-31",
+   "competition": "Serie A",
+   "label": "Serie A · 31ª giornata",
+   "round": 31,
+   "date": "2027-04-11",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Juventus",
+   "away": "Lecce",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-32",
+   "competition": "Serie A",
+   "label": "Serie A · 32ª giornata",
+   "round": 32,
+   "date": "2027-04-18",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Venezia",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Stadio Pierluigi Penzo",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-33",
+   "competition": "Serie A",
+   "label": "Serie A · 33ª giornata",
+   "round": 33,
+   "date": "2027-04-25",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Juventus",
+   "away": "Fiorentina",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-34",
+   "competition": "Serie A",
+   "label": "Serie A · 34ª giornata",
+   "round": 34,
+   "date": "2027-05-02",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Atalanta",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "New Balance Arena",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-35",
+   "competition": "Serie A",
+   "label": "Serie A · 35ª giornata",
+   "round": 35,
+   "date": "2027-05-09",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Udinese",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Bluenergy Stadium",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-36",
+   "competition": "Serie A",
+   "label": "Serie A · 36ª giornata",
+   "round": 36,
+   "date": "2027-05-16",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Juventus",
+   "away": "Inter",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-37",
+   "competition": "Serie A",
+   "label": "Serie A · 37ª giornata",
+   "round": 37,
+   "date": "2027-05-23",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Parma",
+   "away": "Juventus",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Stadio Ennio Tardini",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-38",
+   "competition": "Serie A",
+   "label": "Serie A · 38ª giornata",
+   "round": 38,
+   "date": "2027-05-30",
+   "time": null,
+   "timeConfirmed": false,
+   "home": "Juventus",
+   "away": "Frosinone",
+   "homeScore": null,
+   "awayScore": null,
+   "played": false,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "401915499",
+   "competition": "Europa League",
+   "label": "Europa League · 6ª giornata",
+   "round": null,
+   "date": "2026-12-10",
+   "time": "18:45",
+   "timeConfirmed": true,
+   "home": "Hapoel Be'er",
+   "away": "Juventus",
+   "homeScore": 1,
+   "awayScore": 5,
+   "played": true,
+   "venue": "Giulesti Stadium",
+   "city": "Bucuresti",
+   "homeAway": "trasferta",
+   "tv": [
+    "Sky Sport"
+   ]
+  },
+  {
+   "id": "juventus-sa-14",
+   "competition": "Serie A",
+   "label": "Serie A · 14ª giornata",
+   "round": 14,
+   "date": "2026-12-06",
+   "time": "18:00",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Udinese",
+   "homeScore": 4,
+   "awayScore": 0,
+   "played": true,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "401912261",
+   "competition": "Coppa Italia",
+   "label": "Coppa Italia · Ottavi di finale",
+   "round": null,
+   "date": "2026-12-03",
+   "time": "21:00",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Sassuolo",
+   "homeScore": 2,
+   "awayScore": 1,
+   "played": true,
+   "venue": "Allianz Stadium",
+   "city": "Torino",
+   "homeAway": "casa",
+   "tv": [
+    "Mediaset"
+   ]
+  },
+  {
+   "id": "juventus-sa-13",
+   "competition": "Serie A",
+   "label": "Serie A · 13ª giornata",
+   "round": 13,
+   "date": "2026-11-29",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Como",
+   "away": "Juventus",
+   "homeScore": 3,
+   "awayScore": 0,
+   "played": true,
+   "venue": "Stadio Giuseppe Sinigaglia",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "401915502",
+   "competition": "Europa League",
+   "label": "Europa League",
+   "round": null,
+   "date": "2026-11-26",
+   "time": "21:00",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Omonia Nicosia",
+   "homeScore": 4,
+   "awayScore": 1,
+   "played": true,
+   "venue": "Allianz Stadium",
+   "city": "Torino",
+   "homeAway": "casa",
+   "tv": [
+    "Sky Sport"
+   ]
+  },
+  {
+   "id": "juventus-sa-12",
+   "competition": "Serie A",
+   "label": "Serie A · 12ª giornata",
+   "round": 12,
+   "date": "2026-11-22",
+   "time": "12:30",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Venezia",
+   "homeScore": 4,
+   "awayScore": 0,
+   "played": true,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-11",
+   "competition": "Serie A",
+   "label": "Serie A · 11ª giornata",
+   "round": 11,
+   "date": "2026-11-08",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Fiorentina",
+   "away": "Juventus",
+   "homeScore": 2,
+   "awayScore": 2,
+   "played": true,
+   "venue": "Stadio Artemio Franchi",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "401915529",
+   "competition": "Europa League",
+   "label": "Europa League",
+   "round": null,
+   "date": "2026-11-05",
+   "time": "21:00",
+   "timeConfirmed": true,
+   "home": "AZ Alkmaar",
+   "away": "Juventus",
+   "homeScore": 1,
+   "awayScore": 2,
+   "played": true,
+   "venue": "AFAS Stadion",
+   "city": "Alkmaar",
+   "homeAway": "trasferta",
+   "tv": [
+    "Sky Sport"
+   ]
+  },
+  {
+   "id": "juventus-sa-10",
+   "competition": "Serie A",
+   "label": "Serie A · 10ª giornata",
+   "round": 10,
+   "date": "2026-11-01",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Napoli",
+   "homeScore": 2,
+   "awayScore": 0,
+   "played": true,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-9",
+   "competition": "Serie A",
+   "label": "Serie A · 9ª giornata",
+   "round": 9,
+   "date": "2026-10-28",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Genoa",
+   "away": "Juventus",
+   "homeScore": 2,
+   "awayScore": 0,
+   "played": true,
+   "venue": "Stadio Luigi Ferraris",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-8",
+   "competition": "Serie A",
+   "label": "Serie A · 8ª giornata",
+   "round": 8,
+   "date": "2026-10-25",
+   "time": "18:00",
+   "timeConfirmed": true,
+   "home": "Lecce",
+   "away": "Juventus",
+   "homeScore": 0,
+   "awayScore": 2,
+   "played": true,
+   "venue": "Stadio Via del Mare",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "401915547",
+   "competition": "Europa League",
+   "label": "Europa League",
+   "round": null,
+   "date": "2026-10-22",
+   "time": "18:45",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Stade Rennais",
+   "homeScore": 2,
+   "awayScore": 2,
+   "played": true,
+   "venue": "Allianz Stadium",
+   "city": "Torino",
+   "homeAway": "casa",
+   "tv": [
+    "Sky Sport"
+   ]
+  },
+  {
+   "id": "juventus-sa-7",
+   "competition": "Serie A",
+   "label": "Serie A · 7ª giornata",
+   "round": 7,
+   "date": "2026-10-18",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Lazio",
+   "homeScore": 0,
+   "awayScore": 3,
+   "played": true,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "401915560",
+   "competition": "Europa League",
+   "label": "Europa League",
+   "round": null,
+   "date": "2026-10-15",
+   "time": "21:00",
+   "timeConfirmed": true,
+   "home": "Celta Vigo",
+   "away": "Juventus",
+   "homeScore": 1,
+   "awayScore": 2,
+   "played": true,
+   "venue": "Balaidos",
+   "city": "Vigo",
+   "homeAway": "trasferta",
+   "tv": [
+    "Sky Sport"
+   ]
+  },
+  {
+   "id": "juventus-sa-6",
+   "competition": "Serie A",
+   "label": "Serie A · 6ª giornata",
+   "round": 6,
+   "date": "2026-10-11",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Cagliari",
+   "away": "Juventus",
+   "homeScore": 1,
+   "awayScore": 1,
+   "played": true,
+   "venue": "Unipol Domus",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-5",
+   "competition": "Serie A",
+   "label": "Serie A · 5ª giornata",
+   "round": 5,
+   "date": "2026-09-20",
+   "time": "18:00",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Atalanta",
+   "homeScore": 2,
+   "awayScore": 0,
+   "played": true,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "401915582",
+   "competition": "Europa League",
+   "label": "Europa League",
+   "round": null,
+   "date": "2026-09-17",
+   "time": "21:00",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "NEC Nijmegen",
+   "homeScore": 5,
+   "awayScore": 0,
+   "played": true,
+   "venue": "Allianz Stadium",
+   "city": "Torino",
+   "homeAway": "casa",
+   "tv": [
+    "Sky Sport"
+   ]
+  },
+  {
+   "id": "juventus-sa-4",
+   "competition": "Serie A",
+   "label": "Serie A · 4ª giornata",
+   "round": 4,
+   "date": "2026-09-13",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Sassuolo",
+   "away": "Juventus",
+   "homeScore": 3,
+   "awayScore": 2,
+   "played": true,
+   "venue": "Mapei Stadium – Città del Tricolore",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-3",
+   "competition": "Serie A",
+   "label": "Serie A · 3ª giornata",
+   "round": 3,
+   "date": "2026-09-06",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Milan",
+   "homeScore": 1,
+   "awayScore": 1,
+   "played": true,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-2",
+   "competition": "Serie A",
+   "label": "Serie A · 2ª giornata",
+   "round": 2,
+   "date": "2026-08-29",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Juventus",
+   "away": "Parma",
+   "homeScore": 2,
+   "awayScore": 0,
+   "played": true,
+   "venue": "Allianz Stadium",
+   "city": "",
+   "homeAway": "casa",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
+   "id": "juventus-sa-1",
+   "competition": "Serie A",
+   "label": "Serie A · 1ª giornata",
+   "round": 1,
+   "date": "2026-08-23",
+   "time": "18:30",
+   "timeConfirmed": true,
+   "home": "Frosinone",
+   "away": "Juventus",
+   "homeScore": 0,
+   "awayScore": 1,
+   "played": true,
+   "venue": "Stadio Benito Stirpe",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  }
+ ],
+ "standings": [
+  {
+   "pos": 1,
+   "team": "Lazio",
+   "pts": 36,
+   "p": 14,
+   "w": 11,
+   "d": 3,
+   "l": 0,
+   "gf": 32,
+   "ga": 12,
+   "gd": 20
+  },
+  {
+   "pos": 2,
+   "team": "Roma",
+   "pts": 33,
+   "p": 14,
+   "w": 10,
+   "d": 3,
+   "l": 1,
+   "gf": 40,
+   "ga": 12,
+   "gd": 28
+  },
+  {
+   "pos": 3,
+   "team": "Inter",
+   "pts": 33,
+   "p": 14,
+   "w": 10,
+   "d": 3,
+   "l": 1,
+   "gf": 40,
+   "ga": 21,
+   "gd": 19
+  },
+  {
+   "pos": 4,
+   "team": "Milan",
+   "pts": 33,
+   "p": 14,
+   "w": 10,
+   "d": 3,
+   "l": 1,
+   "gf": 30,
+   "ga": 14,
+   "gd": 16
+  },
+  {
+   "pos": 5,
+   "team": "Como",
+   "pts": 29,
+   "p": 14,
+   "w": 9,
+   "d": 2,
+   "l": 3,
+   "gf": 23,
+   "ga": 12,
+   "gd": 11
+  },
+  {
+   "pos": 6,
+   "team": "Frosinone",
+   "pts": 27,
+   "p": 15,
+   "w": 8,
+   "d": 3,
+   "l": 4,
+   "gf": 35,
+   "ga": 26,
+   "gd": 9
+  },
+  {
+   "pos": 7,
+   "team": "Juventus",
+   "pts": 24,
+   "p": 14,
+   "w": 7,
+   "d": 3,
+   "l": 4,
+   "gf": 23,
+   "ga": 15,
+   "gd": 8
+  },
+  {
+   "pos": 8,
+   "team": "Bologna",
+   "pts": 22,
+   "p": 14,
+   "w": 6,
+   "d": 4,
+   "l": 4,
+   "gf": 18,
+   "ga": 15,
+   "gd": 3
+  },
+  {
+   "pos": 9,
+   "team": "Napoli",
+   "pts": 19,
+   "p": 14,
+   "w": 5,
+   "d": 4,
+   "l": 5,
+   "gf": 19,
+   "ga": 15,
+   "gd": 4
+  },
+  {
+   "pos": 10,
+   "team": "Atalanta",
+   "pts": 19,
+   "p": 14,
+   "w": 5,
+   "d": 4,
+   "l": 5,
+   "gf": 25,
+   "ga": 27,
+   "gd": -2
+  },
+  {
+   "pos": 11,
+   "team": "Genoa",
+   "pts": 17,
+   "p": 14,
+   "w": 5,
+   "d": 2,
+   "l": 7,
+   "gf": 15,
+   "ga": 22,
+   "gd": -7
+  },
+  {
+   "pos": 12,
+   "team": "Cagliari",
+   "pts": 17,
+   "p": 15,
+   "w": 5,
+   "d": 2,
+   "l": 8,
+   "gf": 11,
+   "ga": 21,
+   "gd": -10
+  },
+  {
+   "pos": 13,
+   "team": "Torino",
+   "pts": 15,
+   "p": 14,
+   "w": 4,
+   "d": 3,
+   "l": 7,
+   "gf": 18,
+   "ga": 22,
+   "gd": -4
+  },
+  {
+   "pos": 14,
+   "team": "Monza",
+   "pts": 13,
+   "p": 14,
+   "w": 4,
+   "d": 1,
+   "l": 9,
+   "gf": 22,
+   "ga": 29,
+   "gd": -7
+  },
+  {
+   "pos": 15,
+   "team": "Lecce",
+   "pts": 13,
+   "p": 15,
+   "w": 4,
+   "d": 1,
+   "l": 10,
+   "gf": 14,
+   "ga": 28,
+   "gd": -14
+  },
+  {
+   "pos": 16,
+   "team": "Fiorentina",
+   "pts": 12,
+   "p": 14,
+   "w": 3,
+   "d": 3,
+   "l": 8,
+   "gf": 20,
+   "ga": 30,
+   "gd": -10
+  },
+  {
+   "pos": 17,
+   "team": "Sassuolo",
+   "pts": 12,
+   "p": 15,
+   "w": 3,
+   "d": 3,
+   "l": 9,
+   "gf": 18,
+   "ga": 33,
+   "gd": -15
+  },
+  {
+   "pos": 18,
+   "team": "Venezia",
+   "pts": 11,
+   "p": 15,
+   "w": 3,
+   "d": 2,
+   "l": 10,
+   "gf": 10,
+   "ga": 26,
+   "gd": -16
+  },
+  {
+   "pos": 19,
+   "team": "Udinese",
+   "pts": 9,
+   "p": 15,
+   "w": 2,
+   "d": 3,
+   "l": 10,
+   "gf": 16,
+   "ga": 33,
+   "gd": -17
+  },
+  {
+   "pos": 20,
+   "team": "Parma",
+   "pts": 8,
+   "p": 14,
+   "w": 2,
+   "d": 2,
+   "l": 10,
+   "gf": 10,
+   "ga": 26,
+   "gd": -16
+  }
+ ]
+}

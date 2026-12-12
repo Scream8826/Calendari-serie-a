@@ -1,0 +1,1 @@
+{"description":"Calendari Serie A: Inter, Roma, Milan, Juventus e Napoli — prossime partite, risultati e classifica, aggiornati da soli a ogni apertura.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"calendari-serie-a","scripts":{"start":"node server.js"},"version":"2.0.0"}
