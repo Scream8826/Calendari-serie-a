@@ -117,7 +117,7 @@ function loadSnapshot(slug) {
 
 const state = {};
 for (const slug of TEAM_SLUGS) {
-  state[slug] = { snapshot: loadSnapshot(slug), live: null, liveAt: null, lastCheckAt: 0, lastCheckOk: false };
+  state[slug] = { snapshot: loadSnapshot(slug), live: null, liveAt: null, lastCheckAt: 0, lastCheckOk: false, lastFailAt: 0, inFlight: null };
 }
 let sharedStandings = null;
 let sharedStandingsAt = 0;
@@ -133,15 +133,44 @@ function saveSnapshot(slug, data) {
 
 // ---- fetch con timeout ----------------------------------------------------
 async function fetchJson(url, timeoutMs = FETCH_TIMEOUT_MS) {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' } });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return await res.json();
-  } finally {
-    clearTimeout(t);
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await new Promise(r => setTimeout(r, 900));
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' } });
+      if (!res.ok) {
+        const err = new Error('HTTP ' + res.status);
+        err.status = res.status;
+        throw err;
+      }
+      return await res.json();
+    } catch (e) {
+      lastErr = e;
+      // Errori definitivi (4xx tranne 429): inutile riprovare.
+      if (e.status && e.status !== 429 && e.status < 500) break;
+    } finally {
+      clearTimeout(t);
+    }
   }
+  throw lastErr || new Error('fetch fallita');
+}
+
+// Esegue fn su items con al massimo `limit` richieste in parallelo:
+// su Render free (0,1 CPU) centinaia di fetch insieme vanno in
+// timeout/rate-limit e il refresh veniva scartato in silenzio.
+async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let i = 0;
+  async function worker() {
+    while (i < items.length) {
+      const idx = i++;
+      out[idx] = await fn(items[idx], idx);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
 }
 
 async function fetchFromHosts(pathPart) {
@@ -211,11 +240,115 @@ function normEspnEvent(e, competition, label, team) {
 }
 
 // ---- controllo online ------------------------------------------------------
-async function refreshFromSources(slug) {
+// Cache condivise tra le 5 squadre: le giornate di Serie A, gli scoreboard
+// delle coppe e la classifica sono gli stessi per tutti, si scaricano una
+// volta sola all'ora invece di 5 volte in parallelo a ogni risveglio.
+const SHARED_TTL_MS = CACHE_MINUTES * 60 * 1000;
+let tsdbRoundsCache = { at: 0, data: null, promise: null };
+const cupScoreboardCache = new Map(); // "lega|AAAAMMGG" -> {at, data}
+
+async function getTsdbRounds() {
+  const now = Date.now();
+  if (tsdbRoundsCache.data && now - tsdbRoundsCache.at < SHARED_TTL_MS) return tsdbRoundsCache.data;
+  if (tsdbRoundsCache.promise) return tsdbRoundsCache.promise;
+  tsdbRoundsCache.promise = (async () => {
+    const rounds = await mapLimit(Array.from({ length: 38 }, (_, i) => i + 1), 6, async (r) => {
+      try {
+        return await fetchJson(`https://www.thesportsdb.com/api/v1/json/123/eventsround.php?id=4332&r=${r}&s=2026-2027`, 12000);
+      } catch (e) { return null; }
+    });
+    const ok = rounds.filter(d => d && d.events && d.events.length).length;
+    // Cache piena solo se i dati sono buoni; altrimenti ritenta tra 5 minuti.
+    tsdbRoundsCache = { at: ok >= 30 ? Date.now() : Date.now() - SHARED_TTL_MS + 5 * 60 * 1000, data: rounds, promise: null };
+    return rounds;
+  })();
+  return tsdbRoundsCache.promise;
+}
+
+async function getCupScoreboard(leagueSlug, ds) {
+  const key = leagueSlug + '|' + ds;
+  const hit = cupScoreboardCache.get(key);
+  if (hit && Date.now() - hit.at < SHARED_TTL_MS) return hit.data;
+  let data = null;
+  try { data = await fetchFromHosts(`/apis/site/v2/sports/soccer/${leagueSlug}/scoreboard?dates=${ds}`); }
+  catch (e) { data = null; }
+  cupScoreboardCache.set(key, { at: Date.now(), data });
+  return data;
+}
+
+// Classifica: una sola richiesta ESPN (prima veniva ricalcolata da ~115
+// scoreboard giornalieri in parallelo, la parte che più spesso falliva).
+async function computeStandings() {
+  const now = Date.now();
+  if (sharedStandings && now - sharedStandingsAt < SHARED_TTL_MS) return sharedStandings;
+  try {
+    const data = await fetchFromHosts('/apis/v2/sports/soccer/ita.1/standings?season=2026');
+    const entries = data && data.children && data.children[0] && data.children[0].standings && data.children[0].standings.entries;
+    if (!entries || entries.length < 20) return null;
+    const val = (stats, name) => {
+      const x = (stats || []).find(s => s.name === name);
+      return x ? Math.round(x.value) : 0;
+    };
+    const rows = entries.map(e => ({
+      team: normName(e.team.displayName),
+      pts: val(e.stats, 'points'), p: val(e.stats, 'gamesPlayed'),
+      w: val(e.stats, 'wins'), d: val(e.stats, 'ties'), l: val(e.stats, 'losses'),
+      gf: val(e.stats, 'pointsFor'), ga: val(e.stats, 'pointsAgainst'),
+      gd: val(e.stats, 'pointDifferential'),
+    })).sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.team.localeCompare(b.team, 'it'));
+    sharedStandings = rows.map((r, i) => ({ pos: i + 1, ...r }));
+    sharedStandingsAt = now;
+    return sharedStandings;
+  } catch (e) {
+    console.error('Classifica ESPN non riuscita:', e.message);
+    return null;
+  }
+}
+
+// Fallback Serie A se TheSportsDB è irraggiungibile/limitato (chiave
+// gratuita condivisa): base = partite salvate verificate, sopra ci
+// mettiamo risultati e punteggi veri dal calendario ESPN della squadra.
+async function serieAFallback(team, snap, fixtures, results) {
+  const items = [...snap.fixtures, ...snap.results]
+    .filter(x => x.competition === 'Serie A')
+    .map(x => ({ ...x }));
+  try {
+    const sched = await fetchFromHosts(`/apis/site/v2/sports/soccer/ita.1/teams/${team.espnId}/schedule?season=2026`);
+    for (const e of (sched.events || [])) {
+      const played = normEspnEvent(e, 'Serie A', 'Serie A', team);
+      if (!played || !played.played) continue;
+      const hit = items.find(x => x.home === played.home && x.away === played.away);
+      if (hit) {
+        hit.played = true; hit.homeScore = played.homeScore; hit.awayScore = played.awayScore;
+        hit.date = played.date; if (played.time) { hit.time = played.time; hit.timeConfirmed = true; }
+      }
+    }
+  } catch (e) { console.error('Fallback Serie A ESPN non riuscito:', e.message); }
+  for (const item of items) (item.played ? results : fixtures).push(item);
+  return items.length;
+}
+
+// I refresh delle squadre girano uno alla volta (coda globale) e chi
+// chiama durante un refresh in corso aspetta quello, invece di ricevere
+// subito lo snapshot. In caso di fallimento si riprova dopo 5 minuti,
+// non dopo un'ora (su Render free il server si riaddormenta prima).
+let refreshChain = Promise.resolve();
+function refreshFromSources(slug) {
+  const st = state[slug];
+  const now = Date.now();
+  if (st.live && now - st.liveAt < SHARED_TTL_MS) return Promise.resolve(st.live);
+  if (st.inFlight) return st.inFlight;
+  if (st.lastFailAt && now - st.lastFailAt < 5 * 60 * 1000) return Promise.resolve(currentData(slug));
+  const work = () => doRefresh(slug);
+  st.inFlight = refreshChain.then(work, work).finally(() => { st.inFlight = null; });
+  refreshChain = st.inFlight.catch(() => {});
+  return st.inFlight;
+}
+
+async function doRefresh(slug) {
   const team = TEAMS[slug];
   const st = state[slug];
   const now = Date.now();
-  if (now - st.lastCheckAt < CACHE_MINUTES * 60 * 1000) return currentData(slug);
   st.lastCheckAt = now;
 
   try {
@@ -225,15 +358,9 @@ async function refreshFromSources(slug) {
     const labelMap = {};
     for (const x of [...snap.fixtures, ...snap.results]) labelMap[`${x.date}|${x.home}|${x.away}`] = x.label;
 
-    // 1) Serie A: tutte le 38 giornate da TheSportsDB (orari in UTC).
+    // 1) Serie A: tutte le 38 giornate da TheSportsDB (condivise, 6 alla volta).
     //    Orari confermati solo fino al 31 gennaio 2027.
-    const rounds = await Promise.all(
-      Array.from({ length: 38 }, (_, i) => i + 1).map(async (r) => {
-        try {
-          return await fetchJson(`https://www.thesportsdb.com/api/v1/json/123/eventsround.php?id=4332&r=${r}&s=2026-2027`, 12000);
-        } catch (e) { return null; }
-      })
-    );
+    const rounds = await getTsdbRounds();
     let saOk = 0;
     for (let r = 0; r < 38; r++) {
       const data = rounds[r];
@@ -265,9 +392,14 @@ async function refreshFromSources(slug) {
         (played ? results : fixtures).push(item);
       }
     }
-    if (saOk < 30) throw new Error('Serie A incompleta dal controllo online');
+    if (saOk < 30) {
+      console.error(`Refresh ${slug}: Serie A da TheSportsDB incompleta (${saOk}/38), uso il fallback ESPN`);
+      fixtures.length = 0; results.length = 0;
+      saOk = await serieAFallback(team, snap, fixtures, results);
+    }
+    if (saOk < 30) throw new Error(`Serie A incompleta dal controllo online (${saOk}/38)`);
 
-    // 2) Coppe europee, Coppa Italia, Supercoppa: scoreboard ESPN.
+    // 2) Coppe europee, Coppa Italia, Supercoppa: scoreboard ESPN condivisi.
     //    Ultimi 7 giorni (risultati) e prossimi 60 (prossime partite).
     const today = new Date();
     const days = [];
@@ -279,12 +411,10 @@ async function refreshFromSources(slug) {
     const cupLeagues = team.leagues.filter(l => l.slug !== 'ita.1');
     const seen = new Set();
     for (const lg of cupLeagues) {
-      const chunks = await Promise.all(days.map(async (d) => {
+      const chunks = await mapLimit(days, 6, async (d) => {
         const ds = d.toISOString().slice(0, 10).replace(/-/g, '');
-        try {
-          return await fetchFromHosts(`/apis/site/v2/sports/soccer/${lg.slug}/scoreboard?dates=${ds}`);
-        } catch (e) { return null; }
-      }));
+        return getCupScoreboard(lg.slug, ds);
+      });
       for (const data of chunks) {
         if (!data || !data.events) continue;
         for (const e of data.events) {
@@ -325,6 +455,13 @@ async function refreshFromSources(slug) {
         }
       } catch (e) { /* extra: se fallisce, restano i dati dello scoreboard */ }
     }
+    // Partite di coppa salvate oltre la finestra di 60 giorni: non perderle.
+    const windowEnd = new Date(today.getTime() + 60 * 86400000).toISOString().slice(0, 10);
+    const have = new Set([...fixtures, ...results].map(x => `${x.date}|${x.home}|${x.away}`));
+    for (const x of snap.fixtures) {
+      if (x.competition === 'Serie A' || x.date <= windowEnd) continue;
+      if (!have.has(`${x.date}|${x.home}|${x.away}`)) fixtures.push({ ...x });
+    }
     // Etichette giornate europee per le giocate (1ª-6ª) e future (7ª-8ª),
     // se non c'era già un'etichetta verificata nello snapshot.
     for (const comp of ['Champions League', 'Europa League']) {
@@ -334,7 +471,7 @@ async function refreshFromSources(slug) {
       fut.forEach((x, i) => { if (!labelMap[`${x.date}|${x.home}|${x.away}`]) x.label = `${comp} · ${7 + i}ª giornata`; });
     }
 
-    // 3) Conferma della prossima partita con TheSportsDB.
+    // 3) Conferma della prossima partita con TheSportsDB (extra, non blocca).
     try {
       const next = await fetchJson(`https://www.thesportsdb.com/api/v1/json/123/eventsnext.php?id=${team.tsdbId}`, 10000);
       const ev = next && next.events && next.events[0];
@@ -346,70 +483,36 @@ async function refreshFromSources(slug) {
       }
     } catch (e) { /* la conferma è un extra, non blocca il resto */ }
 
-    // 4) Classifica (condivisa tra le squadre, ricalcolata dai risultati reali).
-    const standings = await computeStandings();
+    // 4) Classifica ESPN; se fallisce, resta quella salvata e il resto
+    //    si aggiorna comunque (prima bloccava tutto il refresh).
+    let standings = await computeStandings();
+    if (!standings || standings.length < 20) {
+      console.error(`Refresh ${slug}: classifica online non disponibile, tengo quella salvata`);
+      standings = snap.standings;
+    }
     if (!standings || standings.length < 20) throw new Error('Classifica incompleta');
 
     fixtures.sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
     results.sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
 
-    // Guardia: un controllo riuscito non deve mai impoverire i dati.
-    const totalFresh = fixtures.length + results.length;
-    const totalSaved = snap.fixtures.length + snap.results.length;
-    if (totalFresh < totalSaved || fixtures.length < 20 || results.length < 15) throw new Error('Dati online incompleti, tengo i salvati');
+    // Guardia di sanità (non più "totale >= salvato": se una squadra esce
+    // da una coppa il totale cala legittimamente e prima il refresh
+    // veniva rifiutato per sempre).
+    if (fixtures.length < 15 || results.length < 10) throw new Error(`Dati online incompleti (future ${fixtures.length}, risultati ${results.length}), tengo i salvati`);
 
     const updatedLabel = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome' }).format(new Date());
     const fresh = { updatedAt: new Date().toISOString(), updatedLabel, fixtures, results, standings };
-    st.live = fresh; st.liveAt = now; st.lastCheckOk = true;
+    st.live = fresh; st.liveAt = Date.now(); st.lastCheckOk = true; st.lastFailAt = 0;
+    st.snapshot = fresh;
     saveSnapshot(slug, fresh);
+    console.log(`Refresh ${slug} riuscito: ${fixtures.length} future, ${results.length} risultati, classifica ${standings.length} squadre`);
     return fresh;
   } catch (e) {
     st.lastCheckOk = false;
+    st.lastFailAt = Date.now();
+    console.error(`Refresh ${slug} fallito:`, e.message);
     return currentData(slug); // mai errori in faccia: restano i dati salvati
   }
-}
-
-async function computeStandings() {
-  const now = Date.now();
-  if (sharedStandings && now - sharedStandingsAt < CACHE_MINUTES * 60 * 1000) return sharedStandings;
-  const start = new Date('2026-08-22T00:00:00Z');
-  const today = new Date();
-  const days = [];
-  for (let d = new Date(start); d <= today; d = new Date(d.getTime() + 86400000)) days.push(new Date(d));
-  const table = {};
-  const chunks = await Promise.all(days.map(async (d) => {
-    const ds = d.toISOString().slice(0, 10).replace(/-/g, '');
-    try { return await fetchFromHosts(`/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=${ds}`); }
-    catch (e) { return null; }
-  }));
-  let played = 0;
-  for (const data of chunks) {
-    if (!data || !data.events) continue;
-    for (const e of data.events) {
-      const c = e.competitions && e.competitions[0];
-      if (!c || !c.status || !c.status.type || c.status.type.state !== 'post') continue;
-      const home = c.competitors.find(x => x.homeAway === 'home');
-      const away = c.competitors.find(x => x.homeAway === 'away');
-      if (!home || !away) continue;
-      const hs = parseInt(home.score, 10), as = parseInt(away.score, 10);
-      if (Number.isNaN(hs) || Number.isNaN(as)) continue;
-      played++;
-      for (const [t, gf, ga] of [[home, hs, as], [away, as, hs]]) {
-        const name = normName(t.team.displayName);
-        const row = table[name] || (table[name] = { team: name, pts: 0, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0 });
-        row.p++; row.gf += gf; row.ga += ga;
-        if (gf > ga) { row.w++; row.pts += 3; }
-        else if (gf === ga) { row.d++; row.pts += 1; }
-        else row.l++;
-        row.gd = row.gf - row.ga;
-      }
-    }
-  }
-  if (played < 100) return null;
-  const rows = Object.values(table).sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.team.localeCompare(b.team, 'it'));
-  sharedStandings = rows.map((r, i) => ({ pos: i + 1, ...r }));
-  sharedStandingsAt = now;
-  return sharedStandings;
 }
 
 // ---- pagine HTML ----------------------------------------------------------

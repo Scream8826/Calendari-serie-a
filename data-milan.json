@@ -1,27 +1,7 @@
 {
- "updatedAt": "2026-12-12T21:07:19.926Z",
- "updatedLabel": "12 dicembre 2026",
+ "updatedAt": "2026-12-14T08:29:14.636Z",
+ "updatedLabel": "14 dicembre 2026",
  "fixtures": [
-  {
-   "id": "milan-sa-15",
-   "competition": "Serie A",
-   "label": "Serie A · 15ª giornata",
-   "round": 15,
-   "date": "2026-12-13",
-   "time": "20:45",
-   "timeConfirmed": true,
-   "home": "Napoli",
-   "away": "Milan",
-   "homeScore": null,
-   "awayScore": null,
-   "played": false,
-   "venue": "Stadio Diego Armando Maradona",
-   "city": "",
-   "homeAway": "trasferta",
-   "tv": [
-    "DAZN"
-   ]
-  },
   {
    "id": "milan-sa-16",
    "competition": "Serie A",
@@ -546,6 +526,26 @@
  ],
  "results": [
   {
+   "id": "milan-sa-15",
+   "competition": "Serie A",
+   "label": "Serie A · 15ª giornata",
+   "round": 15,
+   "date": "2026-12-13",
+   "time": "20:45",
+   "timeConfirmed": true,
+   "home": "Napoli",
+   "away": "Milan",
+   "homeScore": 1,
+   "awayScore": 1,
+   "played": true,
+   "venue": "Stadio Diego Armando Maradona",
+   "city": "",
+   "homeAway": "trasferta",
+   "tv": [
+    "DAZN"
+   ]
+  },
+  {
    "id": "401915493",
    "competition": "Europa League",
    "label": "Europa League",
@@ -950,62 +950,62 @@
   {
    "pos": 1,
    "team": "Lazio",
-   "pts": 36,
-   "p": 14,
-   "w": 11,
+   "pts": 39,
+   "p": 15,
+   "w": 12,
    "d": 3,
    "l": 0,
-   "gf": 32,
-   "ga": 12,
-   "gd": 20
+   "gf": 34,
+   "ga": 13,
+   "gd": 21
   },
   {
    "pos": 2,
-   "team": "Roma",
-   "pts": 33,
-   "p": 14,
-   "w": 10,
-   "d": 3,
-   "l": 1,
-   "gf": 40,
-   "ga": 12,
-   "gd": 28
-  },
-  {
-   "pos": 3,
    "team": "Inter",
-   "pts": 33,
-   "p": 14,
+   "pts": 34,
+   "p": 15,
    "w": 10,
-   "d": 3,
+   "d": 4,
    "l": 1,
-   "gf": 40,
-   "ga": 21,
+   "gf": 43,
+   "ga": 24,
    "gd": 19
   },
   {
-   "pos": 4,
+   "pos": 3,
    "team": "Milan",
+   "pts": 34,
+   "p": 15,
+   "w": 10,
+   "d": 4,
+   "l": 1,
+   "gf": 31,
+   "ga": 15,
+   "gd": 16
+  },
+  {
+   "pos": 4,
+   "team": "Roma",
    "pts": 33,
-   "p": 14,
+   "p": 15,
    "w": 10,
    "d": 3,
-   "l": 1,
-   "gf": 30,
+   "l": 2,
+   "gf": 41,
    "ga": 14,
-   "gd": 16
+   "gd": 27
   },
   {
    "pos": 5,
    "team": "Como",
-   "pts": 29,
-   "p": 14,
-   "w": 9,
+   "pts": 32,
+   "p": 15,
+   "w": 10,
    "d": 2,
    "l": 3,
-   "gf": 23,
-   "ga": 12,
-   "gd": 11
+   "gf": 25,
+   "ga": 13,
+   "gd": 12
   },
   {
    "pos": 6,
@@ -1035,24 +1035,24 @@
    "pos": 8,
    "team": "Bologna",
    "pts": 22,
-   "p": 14,
+   "p": 15,
    "w": 6,
    "d": 4,
-   "l": 4,
-   "gf": 18,
-   "ga": 15,
-   "gd": 3
+   "l": 5,
+   "gf": 19,
+   "ga": 17,
+   "gd": 2
   },
   {
    "pos": 9,
    "team": "Napoli",
-   "pts": 19,
-   "p": 14,
+   "pts": 20,
+   "p": 15,
    "w": 5,
-   "d": 4,
+   "d": 5,
    "l": 5,
-   "gf": 19,
-   "ga": 15,
+   "gf": 20,
+   "ga": 16,
    "gd": 4
   },
   {
@@ -1094,13 +1094,13 @@
   {
    "pos": 13,
    "team": "Torino",
-   "pts": 15,
-   "p": 14,
+   "pts": 16,
+   "p": 15,
    "w": 4,
-   "d": 3,
+   "d": 4,
    "l": 7,
-   "gf": 18,
-   "ga": 22,
+   "gf": 21,
+   "ga": 25,
    "gd": -4
   },
   {
@@ -1131,13 +1131,13 @@
    "pos": 16,
    "team": "Fiorentina",
    "pts": 12,
-   "p": 14,
+   "p": 15,
    "w": 3,
    "d": 3,
-   "l": 8,
+   "l": 9,
    "gf": 20,
-   "ga": 30,
-   "gd": -10
+   "ga": 31,
+   "gd": -11
   },
   {
    "pos": 17,
@@ -1153,6 +1153,18 @@
   },
   {
    "pos": 18,
+   "team": "Parma",
+   "pts": 11,
+   "p": 15,
+   "w": 3,
+   "d": 2,
+   "l": 10,
+   "gf": 11,
+   "ga": 26,
+   "gd": -15
+  },
+  {
+   "pos": 19,
    "team": "Venezia",
    "pts": 11,
    "p": 15,
@@ -1164,7 +1176,7 @@
    "gd": -16
   },
   {
-   "pos": 19,
+   "pos": 20,
    "team": "Udinese",
    "pts": 9,
    "p": 15,
@@ -1174,18 +1186,6 @@
    "gf": 16,
    "ga": 33,
    "gd": -17
-  },
-  {
-   "pos": 20,
-   "team": "Parma",
-   "pts": 8,
-   "p": 14,
-   "w": 2,
-   "d": 2,
-   "l": 10,
-   "gf": 10,
-   "ga": 26,
-   "gd": -16
   }
  ]
 }
